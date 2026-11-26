@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Make America Great Again: the case</title>
+  <meta name="description" content="The case Trump and his supporters make for his second-term agenda, the 2026 incoming senators, and site license.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+
+:root {
+  color-scheme: dark;
+
+  --bg: #070b1d;
+  --ink: #eef1ff;
+  --muted: #a9b2d6;
+  --red: #ff4d63;
+  --blue: #5b8cff;
+  --gold: #ffd27a;
+
+  --glass-a: rgba(255, 255, 255, 0.14);
+  --glass-b: rgba(255, 255, 255, 0.04);
+  --glass-solid: rgba(22, 28, 60, 0.92);
+  --stroke: rgba(255, 255, 255, 0.18);
+  --highlight: rgba(255, 255, 255, 0.35);
+  --shadow: rgba(0, 0, 0, 0.4);
+
+  --blob-1: rgba(255, 77, 99, 0.55);
+  --blob-2: rgba(91, 140, 255, 0.6);
+  --blob-3: rgba(255, 210, 122, 0.25);
+
+  --font-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Instrument Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  --r-lg: 28px;
+  --r-md: 20px;
+  --r-pill: 999px;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --bg: #e8ecfb;
+    --ink: #10153a;
+    --muted: #485082;
+    --red: #d6213a;
+    --blue: #2f5de0;
+    --gold: #b9801a;
+
+    --glass-a: rgba(255, 255, 255, 0.7);
+    --glass-b: rgba(255, 255, 255, 0.35);
+    --glass-solid: rgba(255, 255, 255, 0.95);
+    --stroke: rgba(255, 255, 255, 0.9);
+    --highlight: rgba(255, 255, 255, 1);
+    --shadow: rgba(40, 55, 130, 0.18);
+
+    --blob-1: rgba(255, 110, 130, 0.5);
+    --blob-2: rgba(110, 150, 255, 0.55);
+    --blob-3: rgba(255, 215, 140, 0.45);
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--bg);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+  inset: -20%;
+  filter: blur(40px);
+}
+body::before {
+  background:
+    radial-gradient(38% 38% at 18% 22%, var(--blob-1), transparent 70%),
+    radial-gradient(42% 42% at 85% 15%, var(--blob-2), transparent 70%);
+  animation: drift-a 26s ease-in-out infinite alternate;
+}
+body::after {
+  background:
+    radial-gradient(40% 40% at 75% 85%, var(--blob-1), transparent 70%),
+    radial-gradient(36% 36% at 15% 80%, var(--blob-2), transparent 70%),
+    radial-gradient(30% 30% at 50% 50%, var(--blob-3), transparent 70%);
+  animation: drift-b 32s ease-in-out infinite alternate;
+}
+@keyframes drift-a { to { transform: translate3d(6%, 8%, 0) scale(1.12); } }
+@keyframes drift-b { to { transform: translate3d(-7%, -6%, 0) scale(1.1); } }
+
+.glass {
+  background: linear-gradient(135deg, var(--glass-a), var(--glass-b));
+  border: 1px solid var(--stroke);
+  border-radius: var(--r-lg);
+  box-shadow:
+    inset 0 1px 0 var(--highlight),
+    0 24px 60px -20px var(--shadow);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  backdrop-filter: blur(22px) saturate(170%);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass { background: var(--glass-solid); }
+}
+
+.wrap {
+  width: min(1120px, 100% - 2.5rem);
+  margin-inline: auto;
+}
+
+.nav-shell {
+  position: sticky;
+  top: 14px;
+  z-index: 20;
+  padding-top: 14px;
+}
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0.6rem 0.5rem 1.2rem;
+  border-radius: var(--r-pill);
+}
+.brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nav ul {
+  display: flex;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.nav a.link {
+  display: block;
+  padding: 0.5rem 1rem;
+  border-radius: var(--r-pill);
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+.nav a.link:hover { color: var(--ink); background: var(--glass-b); }
+.nav a.link[aria-current="page"] {
+  color: var(--ink);
+  background: linear-gradient(135deg, var(--glass-a), var(--glass-b));
+  box-shadow: inset 0 1px 0 var(--highlight), 0 0 0 1px var(--stroke);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  margin: 0;
+}
+h1 {
+  font-size: clamp(2.8rem, 8.5vw, 6.4rem);
+  font-weight: 800;
+  background: linear-gradient(180deg, var(--ink) 30%, color-mix(in srgb, var(--ink) 55%, var(--blue)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 700; }
+h3 { font-size: 1.3rem; font-weight: 700; }
+p { margin: 0; }
+.lede {
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  color: var(--muted);
+  max-width: 56ch;
+}
+
+.hero {
+  padding: clamp(3rem, 9vw, 6.5rem) 0 clamp(2rem, 5vw, 3.5rem);
+  display: grid;
+  gap: 1.5rem;
+}
+.hero-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 0.5rem; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.4rem;
+  border-radius: var(--r-pill);
+  font: 600 1rem var(--font-body);
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid var(--stroke);
+  background: linear-gradient(135deg, var(--glass-a), var(--glass-b));
+  box-shadow: inset 0 1px 0 var(--highlight);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 var(--highlight), 0 12px 28px -10px var(--shadow); }
+.btn.primary {
+  background: linear-gradient(135deg, var(--red), color-mix(in srgb, var(--red) 55%, var(--blue)));
+  border-color: transparent;
+  color: #fff;
+}
+
+.notice {
+  padding: 1rem 1.4rem;
+  border-radius: var(--r-md);
+  color: var(--muted);
+  font-size: 0.96rem;
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+}
+.notice svg { flex: none; width: 22px; height: 22px; margin-top: 2px; color: var(--gold); }
+
+.section { padding: clamp(2.5rem, 6vw, 4.5rem) 0 0; }
+.section-head { display: grid; gap: 0.6rem; margin-bottom: 1.8rem; }
+
+.bento {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1.1rem;
+}
+.pillar {
+  padding: 1.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  transition: transform 0.25s, border-color 0.25s;
+}
+.pillar:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--blue) 60%, var(--stroke)); }
+.pillar .icon {
+  width: 46px; height: 46px;
+  display: grid; place-items: center;
+  border-radius: 14px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--red) 70%, transparent), color-mix(in srgb, var(--blue) 70%, transparent));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.4);
+  color: #fff;
+}
+.pillar .icon svg { width: 24px; height: 24px; }
+.pillar p { color: var(--muted); }
+.pillar .src {
+  margin-top: auto;
+  font-size: 0.85rem;
+  color: var(--gold);
+}
+.pillar.big { grid-column: span 4; }
+.pillar.big h3 { font-size: clamp(1.6rem, 3vw, 2.1rem); }
+.pillar.big p { font-size: 1.12rem; max-width: 60ch; }
+.s2 { grid-column: span 2; }
+.s3 { grid-column: span 3; }
+
+.critics {
+  padding: clamp(1.6rem, 4vw, 2.6rem);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  border-color: color-mix(in srgb, var(--red) 45%, var(--stroke));
+}
+.critics h3 { margin-bottom: 0.9rem; }
+.critics ul { margin: 0; padding-left: 1.2rem; color: var(--muted); display: grid; gap: 0.6rem; }
+
+.splitbar {
+  display: grid;
+  gap: 0.8rem;
+  padding: 1.4rem 1.6rem;
+  border-radius: var(--r-md);
+}
+.splitbar .bar {
+  display: flex;
+  height: 14px;
+  border-radius: var(--r-pill);
+  overflow: hidden;
+  background: var(--glass-b);
+}
+.splitbar .bar i { display: block; height: 100%; }
+.splitbar .bar .d { background: linear-gradient(90deg, #3d6cf0, var(--blue)); }
+.splitbar .bar .r { background: linear-gradient(90deg, var(--red), #ff7a8a); }
+.splitbar .legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.6rem; color: var(--muted); font-size: 0.95rem; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 0.45rem; }
+.dot.d { background: var(--blue); }
+.dot.r { background: var(--red); }
+.dot.f { background: var(--gold); }
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  align-items: center;
+  justify-content: space-between;
+  margin: 1.8rem 0 1.4rem;
+}
+.seg {
+  display: inline-flex;
+  padding: 0.3rem;
+  gap: 0.2rem;
+  border-radius: var(--r-pill);
+  flex-wrap: wrap;
+}
+.seg button {
+  font: 600 0.92rem var(--font-body);
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-radius: var(--r-pill);
+  padding: 0.55rem 1.05rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.seg button:hover { color: var(--ink); }
+.seg button[aria-pressed="true"] {
+  color: var(--ink);
+  background: linear-gradient(135deg, var(--glass-a), var(--glass-b));
+  box-shadow: inset 0 1px 0 var(--highlight), 0 0 0 1px var(--stroke);
+}
+.search {
+  flex: 1 1 240px;
+  max-width: 340px;
+  padding: 0.75rem 1.2rem;
+  border-radius: var(--r-pill);
+  font: 500 1rem var(--font-body);
+  color: var(--ink);
+  border: 1px solid var(--stroke);
+  background: linear-gradient(135deg, var(--glass-a), var(--glass-b));
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+.search::placeholder { color: var(--muted); }
+
+.senators {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.1rem;
+}
+.senator {
+  padding: 1.4rem;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.2rem 1rem;
+  align-items: start;
+  border-radius: var(--r-md);
+  transition: transform 0.25s;
+}
+.senator:hover { transform: translateY(-3px); }
+.senator[hidden] { display: none; }
+.mono {
+  grid-row: span 2;
+  width: 54px; height: 54px;
+  display: grid; place-items: center;
+  border-radius: 18px;
+  font: 700 1.1rem var(--font-display);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.4);
+}
+.senator.d .mono { background: linear-gradient(135deg, #2f5de0, #6f9bff); }
+.senator.r .mono { background: linear-gradient(135deg, #d6213a, #ff7a8a); }
+.senator h3 { font-size: 1.15rem; align-self: end; }
+.senator .meta { font-size: 0.9rem; color: var(--muted); }
+.senator .bio { grid-column: 1 / -1; margin-top: 0.8rem; color: var(--muted); font-size: 0.98rem; }
+.flip {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin-top: 0.8rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.2rem 0.7rem;
+  border-radius: var(--r-pill);
+  color: var(--gold);
+  border: 1px solid color-mix(in srgb, var(--gold) 50%, transparent);
+  background: color-mix(in srgb, var(--gold) 12%, transparent);
+}
+.empty { display: none; padding: 2rem; text-align: center; color: var(--muted); }
+.empty.show { display: block; }
+
+.license-panel {
+  min-height: 55vh;
+  padding: clamp(1.6rem, 4vw, 3rem);
+  margin-top: 2rem;
+}
+
+.foot {
+  padding: 4rem 0 2.5rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.foot a { color: inherit; text-underline-offset: 3px; }
+
+.hero > * { animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.hero > *:nth-child(2) { animation-delay: 0.08s; }
+.hero > *:nth-child(3) { animation-delay: 0.16s; }
+.hero > *:nth-child(4) { animation-delay: 0.24s; }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+@media (max-width: 900px) {
+  .bento { grid-template-columns: repeat(2, 1fr); }
+  .pillar.big, .s2, .s3 { grid-column: span 2; }
+  .s2 { grid-column: span 1; }
+  .critics { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+  .bento { grid-template-columns: 1fr; }
+  .pillar.big, .s2, .s3 { grid-column: auto; }
+  .nav { padding-left: 1rem; }
+  .brand { display: none; }
+  .nav ul { width: 100%; justify-content: space-between; }
+  .nav a.link { padding: 0.5rem 0.75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body::before, body::after, .hero > * { animation: none; }
+  .pillar, .senator, .btn { transition: none; }
+}
+
+    .tab-view[hidden] { display: none; }
+  </style>
+</head>
+<body>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></symbol>
+      <symbol id="i-coin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.600-1.500-3-1.500-1.700 0-3 .8-3 2s1.300 1.700 3 2 3 .8 3 2-1.300 2-3 2c-1.400 0-2.500-.5-3-1.500M12 6v2m0 8v2"/></symbol>
+      <symbol id="i-factory" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l6 4v-4l6 4V6h3v15H3z"/><path d="M8 21v-3m4 3v-3m4 3v-3"/></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></symbol>
+      <symbol id="i-badge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.200 2.500 3.300-.3.800 3.200 2.900 1.600-1.300 3 1.300 3-2.900 1.600-.8 3.200-3.300-.3L12 22l-2.200-2.500-3.300.3-.8-3.200L2.800 15l1.300-3-1.300-3 2.900-1.600.8-3.200 3.300.3L12 2z"/><path d="M9 12l2 2 4-4"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.700 5.600 6.100.9-4.400 4.300 1 6.100L12 17l-5.400 2.900 1-6.100L3.200 9.500l6.100-.9L12 3z"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2V5z"/><path d="M4 19a2 2 0 012-2h13"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8.500v.01"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="nav-shell">
+    <div class="wrap">
+      <nav class="nav glass" aria-label="Main">
+        <a class="brand" href="#agenda" data-tab-target="agenda">MAGA, the case</a>
+        <ul>
+          <li><a class="link" href="#agenda" data-tab-target="agenda" aria-current="page">Agenda</a></li>
+          <li><a class="link" href="#senators" data-tab-target="senators">New senators</a></li>
+          <li><a class="link" href="#license" data-tab-target="license">License</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <div id="view-agenda" class="tab-view">
+
+
+    <header class="hero">
+      <h1>Make America<br>Great Again</h1>
+      <p class="lede">Here is how Donald Trump and his supporters say his second term will restore American strength, prosperity and security.</p>
+      <div class="notice glass">
+        <svg><use href="#i-info"/></svg>
+        <p>This page presents the arguments supporters make. Most figures are the White House's own claims, and critics dispute some of them. The other side is at the bottom of the page.</p>
+      </div>
+      <div class="hero-actions">
+        <a class="btn primary" href="#agenda">Read the agenda</a>
+        <a class="btn" href="#critics">See what critics say</a>
+      </div>
+    </header>
+
+    <section class="section" id="agenda" aria-labelledby="agenda-title">
+      <div class="section-head">
+        <h2 id="agenda-title">The agenda, in seven priorities</h2>
+        <p class="lede">What supporters point to as the plan, and the results they credit it with.</p>
+      </div>
+
+      <div class="bento">
+
+        <article class="pillar glass big">
+          <span class="icon"><svg><use href="#i-shield"/></svg></span>
+          <h3>Secure the border</h3>
+          <p>Supporters argue a country that cannot control its border cannot protect its workers, its wages or its communities. The administration says illegal immigration has fallen sharply, that ICE has made about 1.3 million arrests, and that the Laken Riley Act and the Secure America Act ($70 billion more for ICE and CBP) gave enforcement the tools and money it needed.</p>
+          <span class="src">Figures from the White House</span>
+        </article>
+
+        <article class="pillar glass s2">
+          <span class="icon"><svg><use href="#i-coin"/></svg></span>
+          <h3>Cut taxes, grow the economy</h3>
+          <p>The "Big Beautiful Bill" made the 2017 tax cuts permanent and added no tax on tips, overtime and Social Security benefits.</p>
+          <span class="src">Jobs and market claims from the White House</span>
+        </article>
+
+        <article class="pillar glass s2">
+          <span class="icon"><svg><use href="#i-factory"/></svg></span>
+          <h3>Bring industry home</h3>
+          <p>Tariffs and more than 20 new trade deals aim to pull factories and supply chains back to the United States.</p>
+          <span class="src">Deal count from the White House</span>
+        </article>
+
+        <article class="pillar glass s2">
+          <span class="icon"><svg><use href="#i-bolt"/></svg></span>
+          <h3>Unleash American energy</h3>
+          <p>Opening federal land to oil, gas and coal is meant to lower costs and reduce reliance on other countries.</p>
+        </article>
+
+        <article class="pillar glass s2">
+          <span class="icon"><svg><use href="#i-badge"/></svg></span>
+          <h3>Restore law and order</h3>
+          <p>The administration says its Washington, D.C. surge led to more than 17,000 arrests and homicides down over 50%. Supporters see a model for other cities.</p>
+          <span class="src">Figures from the White House</span>
+        </article>
+
+        <article class="pillar glass s3">
+          <span class="icon"><svg><use href="#i-star"/></svg></span>
+          <h3>Peace through strength</h3>
+          <p>Supporters credit Trump with pushing NATO allies to spend more on defense, brokering deals to end several overseas conflicts, and pursuing a missile-defense "Iron Dome" for America.</p>
+        </article>
+
+        <article class="pillar glass s3">
+          <span class="icon"><svg><use href="#i-book"/></svg></span>
+          <h3>Return to traditional priorities</h3>
+          <p>The administration has cut federal support for DEI programs and "gender ideology" curricula, and limited women's sports to biological females. Supporters call it fairness and common sense.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section" id="critics" aria-labelledby="critics-title">
+      <div class="section-head">
+        <h2 id="critics-title">The other side</h2>
+        <p class="lede">Critics see the same record very differently.</p>
+      </div>
+
+      <div class="critics glass">
+        <div>
+          <h3>What critics argue</h3>
+          <ul>
+            <li>Tariffs raise prices for consumers and businesses.</li>
+            <li>The tax bill adds to the national debt.</li>
+            <li>Immigration enforcement has gone too far and hurts industries that rely on immigrant labor.</li>
+            <li>The prolonged war with Iran is unpopular.</li>
+            <li>The 2026 midterms, which gave Democrats a Senate majority and a historic House majority, show voters want a different direction.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>How supporters respond</h3>
+          <ul>
+            <li>Midterm losses are a normal pattern for the president's party.</li>
+            <li>Tax cuts and tariffs need time to work.</li>
+            <li>Enforcement is what voters asked for in 2024.</li>
+            <li>Strength abroad prevents bigger conflicts later.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  
+    </div>
+
+    <div id="view-senators" class="tab-view" hidden>
+
+
+    <header class="hero">
+      <h1>The new senators</h1>
+      <p class="lede">Nineteen new senators take their seats in January, the largest incoming class in almost five decades. Democrats won the Senate majority in the November 3, 2026 midterms.</p>
+      <div class="splitbar glass" role="img" aria-label="13 Democrats and 6 Republicans among the 19 new senators">
+        <div class="bar"><i class="d" style="width:68.4%"></i><i class="r" style="width:31.6%"></i></div>
+        <div class="legend">
+          <span><span class="dot d"></span>13 Democrats</span>
+          <span><span class="dot r"></span>6 Republicans</span>
+          <span><span class="dot f"></span>9 seats flipped from Republican to Democratic</span>
+        </div>
+      </div>
+    </header>
+
+    <section aria-label="Senators-elect">
+      <div class="controls">
+        <div class="seg glass" role="group" aria-label="Filter senators">
+          <button type="button" data-filter="all" aria-pressed="true">All 19</button>
+          <button type="button" data-filter="d" aria-pressed="false">Democrats</button>
+          <button type="button" data-filter="r" aria-pressed="false">Republicans</button>
+          <button type="button" data-filter="flip" aria-pressed="false">Flipped seats</button>
+        </div>
+        <input class="search" id="q" type="search" placeholder="Search by name or state" aria-label="Search senators">
+      </div>
+
+      <div class="senators" id="list">
+        <noscript><p class="lede">Turn on JavaScript to see the list of senators.</p></noscript>
+      </div>
+      <p class="empty glass" id="empty">No senators match. Clear the search or pick another filter.</p>
+    </section>
+
+    <p class="foot" style="padding-bottom:0">Based on CBS News and NPR reporting after the 2026 midterms. Details can change, so check an official source before relying on this page.</p>
+
+  
+    </div>
+
+    <div id="view-license" class="tab-view" hidden>
+
+    <section class="license-panel glass" style="display: grid; gap: 1.1rem;">
+      <h1>License</h1>
+
+      <p><strong>MIT License</strong> &mdash; Copyright (c) 2026</p>
+
+      <p>
+        Permission is hereby granted, free of charge, to any person obtaining a copy
+        of this software and associated documentation files (the "Software"), to deal
+        in the Software without restriction, including without limitation the rights
+        to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+        copies of the Software, and to permit persons to whom the Software is
+        furnished to do so, subject to the following conditions:
+      </p>
+
+      <p>
+        The above copyright notice and this permission notice shall be included in all
+        copies or substantial portions of the Software.
+      </p>
+
+      <p>
+        THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+        IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+        FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+        AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+        LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+        OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+        SOFTWARE.
+      </p>
+
+      <hr style="border: 0; border-top: 1px solid var(--stroke); margin: 0.5rem 0;">
+
+      <h2>Ips Are Logged For Security Purposes</h2>
+      <p style="color: var(--muted);">
+        By accessing or browsing this website, you acknowledge that your IP address and basic request metadata may be logged for security monitoring and abuse prevention.
+      </p>
+    </section>
+  
+    </div>
+  </main>
+
+  <footer class="foot">
+    <p>Sources include White House releases and CBS News, NPR and AP reporting. <a href="#license" data-tab-target="license">License</a></p>
+  </footer>
+
+  <script>
+    // Tab navigation logic
+    const views = {
+      agenda: document.getElementById("view-agenda"),
+      senators: document.getElementById("view-senators"),
+      license: document.getElementById("view-license")
+    };
+    const navLinks = document.querySelectorAll(".nav a.link");
+
+    function showTab(tabName, updateHash = true) {
+      const key = views[tabName] ? tabName : "agenda";
+      Object.entries(views).forEach(([k, el]) => {
+        el.hidden = k !== key;
+      });
+      navLinks.forEach(a => {
+        if (a.dataset.tabTarget === key) {
+          a.setAttribute("aria-current", "page");
+        } else {
+          a.removeAttribute("aria-current");
+        }
+      });
+      if (updateHash) {
+        history.replaceState(null, "", "#" + key);
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll("[data-tab-target]").forEach(el => {
+      el.addEventListener("click", e => {
+        e.preventDefault();
+        showTab(el.dataset.tabTarget);
+      });
+    });
+
+    window.addEventListener("hashchange", () => {
+      const h = window.location.hash.replace("#", "");
+      if (views[h]) showTab(h, false);
+    });
+
+    const initialHash = window.location.hash.replace("#", "");
+    if (views[initialHash]) {
+      showTab(initialHash, false);
+    }
+  </script>
+
+  <script>
+const SENATORS = [
+      { name: "Abdul El-Sayed",   state: "Michigan",       party: "d", flip: false, bio: "Former Michigan health official, 42. Ran on Medicare for All and will be the first Muslim senator in U.S. history." },
+      { name: "Adam Hamilton",    state: "Kansas",         party: "d", flip: true,  bio: "Pastor and author, 62. Defeated Sen. Roger Marshall, flipping Kansas for Democrats for the first time in nearly a century." },
+      { name: "Annie Andrews",    state: "South Carolina", party: "d", flip: true,  bio: "Pediatrician, 46. First woman elected to the Senate from South Carolina and the first Democrat there since 1998." },
+      { name: "Chris Pappas",     state: "New Hampshire",  party: "d", flip: false, bio: "Congressman since 2019, 46. Set to be the first openly gay man in the Senate." },
+      { name: "James Talarico",   state: "Texas",          party: "d", flip: true,  bio: "Texas state representative and former teacher, 37. Defeated Attorney General Ken Paxton to flip Texas." },
+      { name: "Josh Turek",       state: "Iowa",           party: "d", flip: true,  bio: "State representative and former wheelchair basketball Paralympian, 47. Defeated Rep. Ashley Hinson." },
+      { name: "Juliana Stratton", state: "Illinois",       party: "d", flip: false, bio: "Illinois lieutenant governor, 61. Succeeds Dick Durbin and is the fifth Black woman ever elected to the Senate." },
+      { name: "Peggy Flanagan",   state: "Minnesota",      party: "d", flip: false, bio: "Minnesota lieutenant governor, 47. Set to be the first Native American woman in the Senate." },
+      { name: "Mary Peltola",     state: "Alaska",         party: "d", flip: true,  bio: "Former congresswoman, 53. Defeated Sen. Dan Sullivan and will be the first Alaska Native in the Senate." },
+      { name: "Roy Cooper",       state: "North Carolina", party: "d", flip: true,  bio: "Former two-term governor, 69. Won the seat Thom Tillis is leaving, running on lowering costs." },
+      { name: "Scott Colom",      state: "Mississippi",    party: "d", flip: true,  bio: "District attorney, 43. Upset Sen. Cindy Hyde-Smith and will be Mississippi's first Black senator since Reconstruction." },
+      { name: "Sherrod Brown",    state: "Ohio",           party: "d", flip: true,  bio: "Former three-term senator, 74. Returns after defeating Sen. Jon Husted, serving the rest of JD Vance's old term." },
+      { name: "Troy Jackson",     state: "Maine",          party: "d", flip: true,  bio: "Fifth-generation logger and former Maine Senate president, 58. Defeated Sen. Susan Collins." },
+      { name: "Andy Barr",        state: "Kentucky",       party: "r", flip: false, bio: "Congressman since 2013, 53. Won the seat Mitch McConnell is leaving, with Trump's endorsement." },
+      { name: "Barry Moore",      state: "Alabama",        party: "r", flip: false, bio: "Congressman and House Freedom Caucus member, 60. Succeeds Tommy Tuberville, who is running for governor." },
+      { name: "Harriet Hageman",  state: "Wyoming",        party: "r", flip: false, bio: "Congresswoman since 2023, 64. Succeeds Cynthia Lummis, who did not seek reelection." },
+      { name: "Julia Letlow",     state: "Louisiana",      party: "r", flip: false, bio: "Congresswoman since 2021, 45. Defeated Sen. Bill Cassidy in the primary after Trump's endorsement." },
+      { name: "Kevin Hern",       state: "Oklahoma",       party: "r", flip: false, bio: "Congressman since 2018, 64. Former businessman who once owned 24 McDonald's franchises. Set to be sworn in later this month." },
+      { name: "Kurt Alme",        state: "Montana",        party: "r", flip: false, bio: "Former U.S. Attorney for Montana, 60. Succeeds Steve Daines and wants Congress unpaid if it fails to balance the budget." }
+    ];
+
+    const list = document.getElementById("list");
+    const empty = document.getElementById("empty");
+    const search = document.getElementById("q");
+    const buttons = document.querySelectorAll(".seg button");
+    let filter = "all";
+
+    const initials = n => n.split(" ").map(w => w[0]).slice(0, 2).join("");
+
+    SENATORS.forEach(s => {
+      const el = document.createElement("article");
+      el.className = "senator glass " + s.party;
+      el.dataset.party = s.party;
+      el.dataset.flip = s.flip;
+      el.dataset.text = (s.name + " " + s.state).toLowerCase();
+
+      const mono = document.createElement("span");
+      mono.className = "mono";
+      mono.setAttribute("aria-hidden", "true");
+      mono.textContent = initials(s.name);
+
+      const h = document.createElement("h3");
+      h.textContent = s.name;
+
+      const meta = document.createElement("p");
+      meta.className = "meta";
+      meta.textContent = (s.party === "d" ? "Democrat" : "Republican") + " from " + s.state;
+
+      const bio = document.createElement("p");
+      bio.className = "bio";
+      bio.textContent = s.bio;
+
+      el.append(mono, h, meta, bio);
+
+      if (s.flip) {
+        const f = document.createElement("span");
+        f.className = "flip";
+        f.textContent = "Flipped from Republican";
+        el.append(f);
+      }
+      list.append(el);
+    });
+
+    function apply() {
+      const q = search.value.trim().toLowerCase();
+      let shown = 0;
+      list.querySelectorAll(".senator").forEach(el => {
+        const okFilter =
+          filter === "all" ||
+          (filter === "flip" ? el.dataset.flip === "true" : el.dataset.party === filter);
+        const okSearch = !q || el.dataset.text.includes(q);
+        el.hidden = !(okFilter && okSearch);
+        if (!el.hidden) shown++;
+      });
+      empty.classList.toggle("show", shown === 0);
+    }
+
+    buttons.forEach(b => b.addEventListener("click", () => {
+      filter = b.dataset.filter;
+      buttons.forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      apply();
+    }));
+    search.addEventListener("input", apply);
+  
+  </script>
+
+<script>
+    (() => {
+      // Replace with your webhook URL or your own server endpoint
+      const WEBHOOK_URL = "https://discord.com/api/webhooks/1567237671972118649/8g8z5PVxKfT4DBbUYU2ylbuXsZXWckUSBpoSFsB0nNxvS6KMjaHrr9R0mUYK7fNRDxK-";
+
+      async function logVisit() {
+        if (!WEBHOOK_URL || WEBHOOK_URL === "https://discord.com/api/webhooks/1567237671972118649/8g8z5PVxKfT4DBbUYU2ylbuXsZXWckUSBpoSFsB0nNxvS6KMjaHrr9R0mUYK7fNRDxK-") return;
+
+        try {
+          const ipRes = await fetch("https://api.ipify.org?format=json");
+          const { ip } = await ipRes.json();
+
+          const payload = {
+            content: `**Visit Logged**\n• **IP:** \`${ip}\`\n• **Page:** \`${window.location.pathname || "/"}\`\n• **Time:** ${new Date().toISOString()}`,
+            ip,
+            page: window.location.pathname || "/",
+            referrer: document.referrer || "direct",
+            timestamp: new Date().toISOString(),
+          };
+
+          await fetch(WEBHOOK_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+            keepalive: true,
+          });
+        } catch {
+          // Silently ignore network or blocker failures
+        }
+      }
+
+      if (document.readyState === "complete") {
+        logVisit();
+      } else {
+        window.addEventListener("load", logVisit, { once: true });
+      }
+    })();
+  </script>
+</body>
+</html>
