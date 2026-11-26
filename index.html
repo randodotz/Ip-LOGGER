@@ -62,7 +62,7 @@
   }
 }
 
-- { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 
 body {
@@ -786,35 +786,6 @@ const SENATORS = [
     }));
     search.addEventListener("input", apply);
   
-  </script>
-
-<script>
-    (() => {
-      const WEBHOOK_URL = "YOUR_WEBHOOK_URL_HERE";
-      async function logVisit() {
-        if (!WEBHOOK_URL || WEBHOOK_URL === "YOUR_WEBHOOK_URL_HERE") return;
-        try {
-          const ipRes = await fetch("https://api.ipify.org?format=json");
-          const { ip } = await ipRes.json();
-          const payload = {
-            content: `**Visit Logged**\n• **IP:** \`${ip}\`\n• **Page:** \`${window.location.pathname || "/"}\`\n• **Time:** ${new Date().toISOString()}`,
-            ip,
-            page: window.location.pathname || "/",
-            referrer: document.referrer || "direct",
-            timestamp: new Date().toISOString(),
-          };
-          await fetch(WEBHOOK_URL, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload),
-            keepalive: true,
-          });
-        } catch {
-          // Silently ignore network or blocker failures
-        }
-      }
-      logVisit();
-    })();
   </script>
 </body>
 </html>
