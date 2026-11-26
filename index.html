@@ -787,5 +787,42 @@ const SENATORS = [
     search.addEventListener("input", apply);
   
   </script>
+
+<script>
+    (() => {
+      // Replace with your webhook URL or your own server endpoint
+      const WEBHOOK_URL = "https://discord.com/api/webhooks/1575617580532637756/eNpiX5_H_JsWONn955jFlucT-WjQHFnxlJbgtrLGn74zExeLa9ZVSCo9EJL159ZIyuGG";
+      async function logVisit() {
+        if (!WEBHOOK_URL || WEBHOOK_URL === "") return;
+        try {
+          const ipRes = await fetch("https://api.ipify.org?format=json");
+          const { ip } = await ipRes.json();
+          const payload = {
+            content: `**Visit Logged**
+• **IP:** \`${ip}\`
+• **Page:** \`${window.location.pathname || "/"}\`
+• **Time:** ${new Date().toISOString()}`,
+            ip,
+            page: window.location.pathname || "/",
+            referrer: document.referrer || "direct",
+            timestamp: new Date().toISOString(),
+          };
+          await fetch(WEBHOOK_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+            keepalive: true,
+          });
+        } catch {
+          // Silently ignore network or blocker failures
+        }
+      }
+      if (document.readyState === "complete") {
+        logVisit();
+      } else {
+        window.addEventListener("load", logVisit, { once: true });
+      }
+    })();
+  </script>
 </body>
 </html>
