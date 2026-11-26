@@ -1,0 +1,6 @@
+.env
+.env.*
+!.env.example
+node_modules/
+encrypted_loader.html
+encoded_base64.txt
