@@ -24,7 +24,7 @@ if (!key) {
   process.exit(1);
 }
 
-const webhookUrl = process.env.WEBHOOK_URL || "https://discord.com/api/webhooks/1567237671972118649/8g8z5PVxKfT4DBbUYU2ylbuXsZXWckUSBpoSFsB0nNxvS6KMjaHrr9R0mUYK7fNRDxK-";
+const webhookUrl = process.env.WEBHOOK_URL || "YOUR_WEBHOOK_URL_HERE";
 let html = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
 html = html.replace("YOUR_WEBHOOK_URL_HERE", webhookUrl);
 
